@@ -87,7 +87,7 @@ export const Products = [
 
     {
         nome: "Fone Inova",
-        categoria: "Fone",
+        categoria: "Fone de ouvido",
         valor: 9290,
         destaque: false,
         descri: "Lacrado, 1 ano de Garantia",
@@ -95,7 +95,7 @@ export const Products = [
     },
     {
         nome: "Fone JBL Max",
-        categoria: "Fone",
+        categoria: "Fone de ouvido",
         valor: 9290,
         destaque: true,
         descri: "Lacrado, 1 ano de Garantia",
@@ -103,7 +103,7 @@ export const Products = [
     },
     {
         nome: "Fone Philco",
-        categoria: "Fone",
+        categoria: "Fone de ouvido",
         valor: 9290.00,
         descri: "Lacrado, 1 ano de Garantia",
         destaque: false,
@@ -111,7 +111,7 @@ export const Products = [
     },
     {
         nome: "Fone Redragon",
-        categoria: "Fone",
+        categoria: "Fone de ouvido",
         valor: 9290,
         destaque: true,
         descri: "Lacrado, 1 ano de Garantia",
@@ -119,7 +119,7 @@ export const Products = [
     },
     {
         nome: "Fone JBL Pro",
-        categoria: "Fone",
+        categoria: "Fone de ouvido",
         valor: 9290,
         destaque: false,
         descri: "Lacrado, 1 ano de Garantia",

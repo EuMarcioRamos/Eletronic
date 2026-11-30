@@ -1,6 +1,7 @@
 import { Box } from "./box-item";
+import { BoxListingProps } from "@/app/types/geral";
 
-export function BoxListing(props: any ,){
+export function BoxListing(props: BoxListingProps){
     
     return(
         <ul className="grid grid-cols-6 gap-6">

@@ -1,13 +1,14 @@
 import { items } from "@/app/data/menu-item-list";
 import { Menu } from "./menu.component";
 import { Titulo } from "./titulo.component";
+import { PaginaProps } from "@/app/types/geral";
 
-export default function Pagina(props: any){
+export default function Pagina(props: PaginaProps ){
     return(
         <div className="bg-gray-100 min-h-screen w-full ">
             <header className="topo">
                 <div className="text-blue-800">Eletronic</div>
-                <input className="bg-gray-200 w-1/2  p-2 rounded-xl focus:outline-none"  />
+                <input placeholder="Buscar produto" className="inputBuscar"/>
                 <div  className="flex flex-row gap-3">
                     <div className="p-2">Log in</div>
                     <div className="bg-orange-400 p-2 rounded-xl text-white ">Sing up</div>
@@ -16,11 +17,11 @@ export default function Pagina(props: any){
             <div className="flex items-start gap-3">
                 <aside className="bg-white w-5/30 p-6 rounded-xl">
                     <h1 className="text-xl font-semibold mb-2">Categorias</h1>
-                    <Menu items={items}/>
+                    <Menu items={items} funcCategoria={props.funcCategoria}/>
                 </aside>
                 <main className="w-35/30 p-6 rounded-xl ">
                     <Titulo
-                        principal={props.titulo}
+                        titulo={props.titulo}
                         subtitulo={props.subtitulo}
                     />
                     {props.children}

@@ -1,20 +1,20 @@
-import { MenuItemProps } from "@/app/types/menu-item.type";
-import Link from "next/link";
+import { MenuItemProps } from "@/app/types/geral";
+
 
 export function MenuItem(props: MenuItemProps){
     
     const Icon = props.icon
 
     return(
-            <Link href={props.link}
-                  onClick={props.click}
-                  className= {props.selected ? 
-                    "bg-blue-100 flex gap-2 pl-2 text-block text-blue-900 rounded-2xl font-semibold": 
-                    "text-gray-600 flex gap-2 pl-2 hover:bg-gray-200 hover:rounded-2xl"}
-                  >
+        <li>
+            <button 
+                onClick={() => props.funcCategoria(props.text)} 
+                className="NaoSelecionado"
+            >
                   <Icon size={20}/>
-                  <li>{props.text}</li>
-            </Link>
+                  {props.text}
+            </button>
+        </li>
            
     ) 
     

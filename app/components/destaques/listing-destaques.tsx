@@ -1,14 +1,14 @@
 import { Box } from "../box/box-item";
+import { DestaquesProps } from "@/app/types/geral";
 
-
-export function ListingDestaque(props: any ,){
+export function ListingDestaque(props: DestaquesProps){
     
     return(
         <ul className="grid grid-cols-6 gap-6">
             {
                 props.products
-                .filter((item:any) => item.destaque)
-                .map((item:any) =>
+                .filter((item) => item.destaque)
+                .map((item) =>
                 <Box
                     key={item.nome}
                     img={item.img}

@@ -1,4 +1,4 @@
-import { itemBox } from "@/app/types/item-box";
+import { itemBox } from "@/app/types/geral";
 import Link from "next/link";
 import { ButtonBuy } from "./button-buy";
 import { ButtonCart } from "./button-cart";

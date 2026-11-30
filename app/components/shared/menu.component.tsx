@@ -1,23 +1,18 @@
-import { useState } from "react";
 import { MenuItem } from "./menu-item.component";
+import { MenuProps } from "@/app/types/geral";
 
-export function Menu(props: any){
+export function Menu(props: MenuProps){
 
-    const pagina = ""
 
-    const[selecionado, setSelecionado] = useState("")
     return(
         <ul className="flex flex-col gap-2">
             {
-                props.items.map((item: any) => (
+                props.items.map((item) => (
                     <MenuItem
-                        key={item.link}
-                        link={item.link}
+                        key={item.id}
                         text={item.text}
-                        icon={item.icon}
-                        selected = {item.link === selecionado}
-                        click = {() => setSelecionado(item.link)}
-                        
+                        icon={item.icon} 
+                        funcCategoria={props.funcCategoria}
                     />
                 ))
                 
