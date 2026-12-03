@@ -1,40 +1,82 @@
 "use client"
+import { useEffect, useState } from "react";
+import { formType, productsType } from "./types/geral";
 import Pagina from "./components/shared/pagina.component";
-import { Products } from "./data/itens-products-list";
-import { useState } from "react";
 import { BoxListing } from "./components/box/box-listing";
 import { ListingDestaque } from "./components/destaques/listing-destaques";
 import { AddEdit } from "./components/modal/add-edit";
-import { formType } from "./types/geral";
 
 export default function Home() {
-  const [listaProduto, setListaProduto] = useState(Products)
+  const [listaProduto, setListaProduto] = useState<productsType>([])
   const [onCategoria, setOncategoria] = useState("Destaques")
   const [modalAberto, setModalAberto] = useState(false)
   const [produtoId, setProdutoId] = useState<number|null>(null)
 
-  const ProdutoEditado = listaProduto.find((item) => item.id === produtoId)
+  useEffect(() => {
+  async function buscarProdutos(){
+    const resposta = await fetch("/api/produtos")
 
-  function excluir(id:number){
-    if(confirm("Deseja excluir o item?")){
-      setListaProduto(listaProduto.filter((item) => item.id !== id))
+    if(resposta.ok){
+      setListaProduto(await resposta.json())
     }
   }
+
+  buscarProdutos()
+}, [])
+
+  const ProdutoEditado = listaProduto.find((item) => item.id === produtoId)
 
   function abrirEditar(id:number){
     setProdutoId(id)
     setModalAberto(true)
   }
 
-  function adicionar(novaProduto: formType){
-    setListaProduto([...listaProduto, {...novaProduto, id:Date.now()}])
+  async function excluir(id:number){
+  if(confirm("Deseja excluir o item?")){
+    const resposta = await fetch(`/api/produtos/${id}`, { method: "DELETE" })
+
+    if(!resposta.ok){
+      alert("Não foi possível excluir o produto.")
+      return
+    }
+
+    setListaProduto((lista) => lista.filter((item) => item.id !== id))
+  }
+}
+
+async function adicionar(novoProduto: formType){
+  const resposta = await fetch("/api/produtos", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(novoProduto)
+  })
+
+  if(!resposta.ok){
+    alert("Não foi possível adicionar o produto.")
+    return
   }
 
-  function editarProduto(produtoForm: formType){
-    setListaProduto(listaProduto.map((item) =>
-      item.id === produtoId ? {...produtoForm, id: item.id} :item
-    ))
+  const produtoCriado = await resposta.json()
+  setListaProduto((lista) => [...lista, produtoCriado])
+}
+
+async function editarProduto(produtoForm: formType){
+  const resposta = await fetch(`/api/produtos/${produtoId}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(produtoForm)
+  })
+
+  if(!resposta.ok){
+    alert("Não foi possível editar o produto.")
+    return
   }
+
+  const produtoEditado = await resposta.json()
+  setListaProduto((lista) => lista.map((item) =>
+    item.id === produtoEditado.id ? produtoEditado : item
+  ))
+}
 
   function abrirModal(){
     setModalAberto(true)
