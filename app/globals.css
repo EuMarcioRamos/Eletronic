@@ -35,15 +35,7 @@ body {
     text-blue-900 
     rounded-2xl 
     font-semibold
-}
-
-.inputBuscar{
-  @apply
-  bg-gray-200 
-  w-1/2  
-  p-2 
-  rounded-xl 
-  focus:outline-none 
+    cursor-pointer
 }
 
 .NaoSelecionado{
@@ -53,6 +45,22 @@ body {
     gap-2 pl-2 
     block
     w-full
+}
+
+.inputBuscar{
+  @apply
+  bg-gray-200  
+  p-2 
+  rounded-xl 
+  focus:outline-none 
+}
+
+.singUp{
+  @apply
+  bg-orange-400 
+  p-2 
+  rounded-xl 
+  text-white
 }
 
 .buttonComprar{
@@ -78,7 +86,24 @@ body {
     hover:bg-orange-600
 }
 
+.buttonSave{
+  @apply
+  bg-orange-400 
+    rounded-2xl
+    text-white
+    font-semibold
+    p-2
+    cursor-pointer
+}
 
+.buttonCancel{
+  @apply
+    rounded-2xl
+    text-white
+    font-semibold
+    p-2
+    cursor-pointer
+}
 
 }
 

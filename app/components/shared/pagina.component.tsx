@@ -2,16 +2,17 @@ import { items } from "@/app/data/menu-item-list";
 import { Menu } from "./menu.component";
 import { Titulo } from "./titulo.component";
 import { PaginaProps } from "@/app/types/geral";
+import Link from "next/link";
 
 export default function Pagina(props: PaginaProps ){
     return(
         <div className="bg-gray-100 min-h-screen w-full ">
             <header className="topo">
                 <div className="text-blue-800">Eletronic</div>
-                <input placeholder="Buscar produto" className="inputBuscar"/>
+                <input placeholder="Buscar produto" className="inputBuscar w-1/2"/>
                 <div  className="flex flex-row gap-3">
-                    <div className="p-2">Log in</div>
-                    <div className="bg-orange-400 p-2 rounded-xl text-white ">Sing up</div>
+                    <Link href="/" className="p-2">Log in</Link>
+                    <Link href="/" className="singUp">Sing up</Link>
                 </div>
             </header>
             <div className="flex items-start gap-3">

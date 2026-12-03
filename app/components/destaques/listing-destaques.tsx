@@ -10,15 +10,16 @@ export function ListingDestaque(props: DestaquesProps){
                 .filter((item) => item.destaque)
                 .map((item) =>
                 <Box
-                    key={item.nome}
+                    key={item.id}
+                    id={item.id}
                     img={item.img}
                     nome={item.nome}
                     valor={item.valor}
                     descri={item.descri}
+                    funcDeletar={props.funcDeletar}
+                    funcEditar={props.funcEditar}
                     categoria={""}
-                />)
-                    
-                
+                />)        
             }
         </ul>
     )
